@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>VibeLyrics</title>
+<style>
+  :root { color-scheme: dark; --bg: #17121a; --card: #231c28; --soft: #322839; --text: #f7eef3; --muted: #b5a6b4; --rose: #ffb3cc; }
+  * { box-sizing: border-box; }
+  body { width: 300px; margin: 0; padding: 14px; background: var(--bg); color: var(--text); font: 13px/1.4 "Segoe UI", system-ui, sans-serif; }
+  header { display: flex; justify-content: space-between; align-items: center; margin: 2px 4px 12px; }
+  h1 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -1.5px; line-height: 1; }
+  h1 span { color: var(--rose); }
+  .badge { font-size: 11px; color: var(--rose); background: var(--card); border-radius: 999px; padding: 4px 10px; }
+  .card { background: var(--card); border-radius: 16px; padding: 12px 14px; margin-bottom: 8px; }
+  h2 { margin: 0 0 8px; font-size: 13px; font-weight: 600; }
+  .switch { display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 600; }
+  .switch + .switch { margin-top: 12px; }
+  .switch input { appearance: none; width: 38px; height: 22px; margin: 0; border-radius: 999px; background: var(--soft); position: relative; cursor: pointer; }
+  .switch input::after { content: ""; position: absolute; width: 16px; height: 16px; top: 3px; left: 3px; border-radius: 50%; background: var(--muted); transition: left .15s; }
+  .switch input:checked { background: var(--rose); }
+  .switch input:checked::after { left: 19px; background: #3a1526; }
+  .seg { display: flex; background: var(--soft); border-radius: 999px; padding: 3px; }
+  .seg label { flex: 1; text-align: center; cursor: pointer; }
+  .seg input { position: absolute; opacity: 0; }
+  .seg span { display: block; padding: 5px 0; border-radius: 999px; color: var(--muted); }
+  .seg input:checked + span { background: var(--rose); color: #3a1526; font-weight: 600; }
+  select { width: 100%; background: var(--soft); color: var(--text); border: 0; border-radius: 10px; padding: 8px; font: inherit; }
+  input[type=range] { width: 100%; accent-color: var(--rose); }
+  input:focus-visible, select:focus-visible, .seg input:focus-visible + span { outline: 2px solid var(--rose); outline-offset: 2px; }
+  footer { color: var(--muted); font-size: 10.5px; margin: 10px 4px 0; }
+  footer p { margin: 0 0 6px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Vibe<span>.</span></h1>
+    <span class="badge">♪ v2.0.0</span>
+  </header>
+
+  <div class="card">
+    <label class="switch">Letras sincronizadas <input type="checkbox" id="enabled"></label>
+    <label class="switch">Fundo animado <input type="checkbox" id="background"></label>
+  </div>
+
+  <div class="card">
+    <h2>Modo de exibição</h2>
+    <div class="seg" role="radiogroup" aria-label="Modo de exibição">
+      <label><input type="radio" name="mode" value="original"><span>Original</span></label>
+      <label><input type="radio" name="mode" value="translated"><span>Tradução</span></label>
+      <label><input type="radio" name="mode" value="both"><span>Ambas</span></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Idioma da tradução</h2>
+    <select id="lang" aria-label="Idioma da tradução">
+      <option value="pt">Português</option><option value="en">Inglês</option>
+      <option value="es">Espanhol</option><option value="fr">Francês</option>
+      <option value="it">Italiano</option><option value="de">Alemão</option>
+      <option value="ja">Japonês</option><option value="ko">Coreano</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>Tamanho da letra</h2>
+    <input type="range" id="fontSize" min="16" max="34" step="2" aria-label="Tamanho da letra">
+  </div>
+
+  <footer>
+    <p>Letras: LRCLIB. Tradução: Google (o texto da letra é enviado ao serviço).</p>
+    <p>VibeLyrics © 2026 Danilo Rodrigues. Todos os direitos reservados. Ideia e projeto originais de Danilo Rodrigues, com auxílio de IA no código.</p>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>

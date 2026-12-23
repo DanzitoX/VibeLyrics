@@ -1,0 +1,40 @@
+VibeLyrics 2.0.0 (beta)
+VibeLyrics © 2026 Danilo Rodrigues. Todos os direitos reservados. Ideia e projeto originais de Danilo Rodrigues, com auxílio de IA no código.
+
+COMO INSTALAR (Chrome, Edge ou Brave no computador, versão 116 ou mais nova)
+Se você JÁ TEM a versão 1 instalada (mantém seus ajustes salvos):
+1. Faça uma cópia da pasta antiga, por segurança.
+2. Copie os arquivos novos por cima, na MESMA pasta yt-letras.
+3. Em chrome://extensions, clique no botão de recarregar (seta circular).
+4. Recarregue (F5) as abas do YouTube.
+
+Instalação do zero:
+1. Extraia o .zip numa pasta que você não vá apagar.
+2. Abra chrome://extensions (no Edge: edge://extensions).
+3. Ligue o "Modo do desenvolvedor".
+4. Clique em "Carregar sem compactação" e escolha a pasta yt-letras.
+
+COMO USAR
+- O painel fica no topo da barra lateral. A seta (ou um clique na área vazia
+  do cabeçalho) minimiza e abre.
+- ⤢ abre a tela grande; ⤢ de novo (ou Esc, após clicar no painel) volta.
+- Clique numa linha para pular o vídeo até ela.
+- -0,5s / +0,5s: acerta a sincronia (salvo para aquele vídeo).
+- "1º verso agora": em clipes com introdução, clique quando o primeiro verso
+  começar a ser cantado.
+- Lupa: escolher outra versão ou carregar um arquivo .lrc seu.
+- Ícone da extensão: letras, fundo animado, modo, idioma e tamanho.
+
+LIMITES DA BETA
+- O LRC informa só o começo de cada verso. O fim é estimado, então o "♪" pode
+  aparecer cedo em notas muito longas.
+- Um clipe com cenas NO MEIO da música fica certo só até a cena: um único
+  ajuste não corrige os dois trechos. Um .lrc feito para o clipe resolve.
+- Em tela cheia do vídeo a barra lateral some; saia da tela cheia e use ⤢.
+- As cores mudam conforme o vídeo, mas não são tiradas da capa.
+- O YouTube muda o site com frequência e alguma área pode deixar de ficar
+  transparente.
+- As letras vêm do LRCLIB, uma base colaborativa: nem toda música está lá.
+- A tradução usa um endereço não oficial do Google Tradutor.
+- Para publicar na Chrome Web Store, troque por uma API de tradução oficial e
+  verifique os direitos de exibição das letras.

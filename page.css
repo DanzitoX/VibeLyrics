@@ -1,0 +1,46 @@
+/* Fundo animado: só vale quando o <html> tem a classe vibe-bg-on. */
+#vibe-bg { display: none; }
+html.vibe-bg-on #vibe-bg {
+  display: block; position: fixed; inset: 0; z-index: -1;
+  overflow: hidden; pointer-events: none; background: #160b22;
+}
+#vibe-bg i {
+  position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%;
+  filter: blur(80px); opacity: .85; will-change: transform;
+  animation: vibe-a 24s ease-in-out infinite alternate;
+  transition: background-color 1.5s;
+}
+#vibe-bg i:nth-child(1) { top: -20vmax; left: -20vmax; background-color: var(--vibe-c1); }
+#vibe-bg i:nth-child(2) { top: -20vmax; right: -20vmax; background-color: var(--vibe-c2); animation-name: vibe-b; animation-duration: 29s; }
+#vibe-bg i:nth-child(3) { bottom: -25vmax; left: -15vmax; background-color: var(--vibe-c3); animation-name: vibe-c; animation-duration: 33s; }
+#vibe-bg i:nth-child(4) { bottom: -25vmax; right: -15vmax; background-color: var(--vibe-c4); animation-name: vibe-d; animation-duration: 27s; }
+@keyframes vibe-a { to { transform: translate(70vw, 55vh) scale(1.2); } }
+@keyframes vibe-b { to { transform: translate(-65vw, 45vh) scale(.85); } }
+@keyframes vibe-c { to { transform: translate(55vw, -60vh) scale(.9); } }
+@keyframes vibe-d { to { transform: translate(-70vw, -50vh) scale(1.15); } }
+
+/* Véu para o texto do YouTube continuar legível (tema escuro e claro). */
+html.vibe-bg-on #vibe-bg::after { content: ""; position: absolute; inset: 0; background: rgba(8, 4, 14, .38); }
+html.vibe-bg-on:not([dark]) #vibe-bg::after { background: rgba(255, 255, 255, .74); }
+
+/* Deixa transparentes as camadas do YouTube que cobririam o fundo. */
+html.vibe-bg-on body,
+html.vibe-bg-on ytd-app,
+html.vibe-bg-on ytd-page-manager,
+html.vibe-bg-on ytd-watch-flexy,
+html.vibe-bg-on #masthead-container,
+html.vibe-bg-on ytd-masthead,
+html.vibe-bg-on #background.ytd-masthead,
+html.vibe-bg-on yt-related-chip-cloud-renderer,
+html.vibe-bg-on #secondary yt-chip-cloud-renderer,
+html.vibe-bg-on #secondary #chips-wrapper { background: transparent !important; }
+html.vibe-bg-on #frosted-glass,
+html.vibe-bg-on #cinematics { display: none !important; }
+html.vibe-bg-on ytd-playlist-panel-renderer #container,
+html.vibe-bg-on ytd-playlist-panel-renderer #items,
+html.vibe-bg-on ytd-playlist-panel-renderer .header { background: transparent !important; }
+html.vibe-bg-on ytd-playlist-panel-renderer { --yt-lightsource-section1-color: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  #vibe-bg i { animation: none !important; transition: none; }
+}
